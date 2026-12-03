@@ -40,6 +40,11 @@ secrets.*
 data/processed/chroma/
 data/processed/embeddings/
 models/
+**/models/
+**/.cache/
+**/cache/
+**/huggingface/
+**/transformers/
 **/sentence_transformers/
 
 # Editors and operating systems

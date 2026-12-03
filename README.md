@@ -4,20 +4,37 @@ Base para um agente de atendimento ao cliente da Empório da Música, loja fict�
 
 ## Estado do projeto
 
-Este repositório está na fase inicial de fundação. Ainda não há funcionalidades de atendimento, integração com provedores ou dados de demonstração.
+O projeto contém apenas a fundação: estrutura modular, configuração, composição mínima e testes determinísticos. Ainda não há atendimento, conexões com provedores, modelos de dados, ingestão, RAG ou interfaces.
 
-Os arquivos CSV e o PDF de políticas mencionados na avaliação original não foram recebidos. As próximas etapas poderão usar dados sintéticos reproduzíveis e políticas fictícias, documentados como tais, até que os materiais de origem estejam disponíveis.
+Os CSVs e o PDF de políticas citados na avaliação original não foram recebidos. ADRs registram a estratégia de dados sintéticos e políticas fictícias para fases futuras; nenhum dataset foi criado.
 
-## Desenvolvimento local
+## Ambiente local
 
-O projeto tem como alvo Python 3.12 e usa `uv` para gerenciar dependências e ambientes. Instale o `uv` seguindo a [documentação oficial](https://docs.astral.sh/uv/getting-started/installation/) e, na raiz do projeto, execute:
+Instale o `uv` seguindo a [documentação oficial](https://docs.astral.sh/uv/getting-started/installation/). Na raiz do repositório, instale o runtime alvo, fixe a versão do projeto e sincronize as dependências essenciais e de desenvolvimento:
 
-```powershell
-uv sync --extra dev
+```shell
+uv python install 3.12
+uv python pin 3.12
+uv sync --group dev
 ```
 
-Copie `.env.example` para `.env` para ajustar a configuração local. A chave Gemini é opcional para carregar a configuração e executar testes determinísticos; integrações futuras deverão validá-la ao serem inicializadas.
+O arquivo `.python-version` fixa a linha 3.12 e `uv.lock` registra a resolução. Os extras opcionais para IA, persistência, recuperação, dados sintéticos e interfaces não são instalados por esse comando; adicione-os somente quando uma fase precisar deles.
+
+Copie `.env.example` para `.env` e ajuste as opções locais, se necessário. A chave Gemini pode permanecer vazia para configuração e testes determinísticos. Não coloque credenciais no repositório.
+
+## Testes e qualidade
+
+```shell
+uv run --group dev pytest -v
+uv run --group dev pytest --cov=emporio --cov-report=term-missing
+uv run --group dev ruff check .
+uv run --group dev ruff format --check .
+uv run --group dev mypy src
+git diff --check
+```
+
+Os testes padrão não acessam rede nem exigem credenciais. Testes que precisem de rede ou de um LLM real devem usar os marcadores `network` e `real_llm`, respectivamente.
 
 ## Assistência de desenvolvimento
 
-Codex foi usado como assistente de desenvolvimento na criação desta fundação. Alterações e resultados de execução devem ser revisados e reportados sem inventar métricas ou resultados.
+Codex foi usado como assistente de desenvolvimento. Resultados de execução devem ser reportados apenas após os comandos correspondentes serem executados.

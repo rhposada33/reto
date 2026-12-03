@@ -51,3 +51,24 @@ class Settings(BaseSettings):
         if not path.is_absolute():
             path = PROJECT_ROOT / path
         return path.resolve()
+
+    @field_validator("database_url")
+    @classmethod
+    def resolve_sqlite_database_path(cls, value: str) -> str:
+        """Anchor relative SQLite database URLs to the repository root."""
+        sqlite_prefix = "sqlite:///"
+        if not value.startswith(sqlite_prefix):
+            return value
+
+        path_and_query = value[len(sqlite_prefix) :]
+        if path_and_query == ":memory:":
+            return value
+
+        raw_path, separator, query = path_and_query.partition("?")
+        database_path = Path(raw_path).expanduser()
+        if not database_path.is_absolute():
+            database_path = PROJECT_ROOT / database_path
+        resolved_url = f"{sqlite_prefix}{database_path.resolve().as_posix()}"
+        if separator:
+            resolved_url = f"{resolved_url}?{query}"
+        return resolved_url

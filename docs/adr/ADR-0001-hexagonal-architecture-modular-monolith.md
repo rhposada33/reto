@@ -32,3 +32,7 @@ Use a pragmatic Hexagonal Architecture inside a Modular Monolith. Keep domain ru
 ## Consequences
 
 Do not add abstractions until a real boundary requires one. Use constructor injection and keep provider-specific and persistence-specific code outside the domain. Deploy as one application unless a concrete requirement later justifies separating a service.
+
+## Known limitations
+
+The architecture has only been established as package structure and guidance; no application modules, ports, adapters, or deployment configuration have been implemented yet.

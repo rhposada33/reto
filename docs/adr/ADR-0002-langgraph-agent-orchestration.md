@@ -32,3 +32,7 @@ Use LangGraph as the orchestration adapter for stateful agent workflows. Graph n
 ## Consequences
 
 Graph nodes should coordinate, not implement business rules. Tool schemas must be validated and execution bounded. The current foundation does not create a graph or connect a model; those belong to later implementation phases.
+
+## Known limitations
+
+No workflow, persistence/checkpoint strategy, or provider compatibility has been implemented or validated. Selection of LangGraph remains an architectural decision for the planned agent phase.

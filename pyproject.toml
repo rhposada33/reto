@@ -27,7 +27,7 @@ retrieval = [
     "pymupdf",
 ]
 synthetic-data = ["faker", "reportlab"]
-interface = ["fastapi", "uvicorn", "streamlit"]
+[dependency-groups]
 dev = [
     "pytest",
     "pytest-cov",
@@ -71,3 +71,4 @@ markers = [
     "real_llm: requires real LLM credentials and incurs provider usage",
 ]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
