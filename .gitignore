@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+build/
+dist/
+site/
+.eggs/
+
+# Environments
+.venv/
+venv/
+env/
+ENV/
+
+# Test and quality caches
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.ruff_cache/
+.mypy_cache/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.*
+
+# Logs and local databases/vector indexes
+*.log
+*.sqlite
+*.sqlite3
+*.db
+data/processed/chroma/
+data/processed/embeddings/
+models/
+**/sentence_transformers/
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# uv local cache
+.uv/
