@@ -167,4 +167,24 @@ O bootstrap oferece build_persistence(), que constrói engine, fábrica de sess�
 
 ## Assistência de desenvolvimento
 
+## Gemini e ferramentas
+
+Instale os extras necessários com `uv sync --group dev --extra ai --extra persistence
+--extra retrieval --extra synthetic-data`. Configure `GOOGLE_API_KEY` no arquivo local
+`.env` e mantenha a chave fora do Git. O modelo configurável padrão é
+`gemini-3.5-flash-lite`: a API informou que `gemini-2.5-flash` não está disponível para
+novos usuários. Timeout, tentativas e limite de iterações usam as configurações existentes.
+
+Após criar o banco e o índice de políticas e baixar o modelo de embeddings, execute
+`uv run --group dev --extra ai --extra persistence --extra retrieval --extra synthetic-data
+python -m scripts.validate_gemini`. A validação usa os dados fictícios e fixa a data em
+2026-12-01 para reproduzir as promoções da demonstração. A composição normal usa o relógio
+real. O serviço expõe busca de produtos, detalhes, pedido autorizado, promoções, políticas,
+avaliação preliminar de devolução e dados da loja. A identidade é fornecida pelo contexto
+confiável da aplicação. A fase atual ainda não implementa autenticação real.
+
+O Gemini seleciona ferramentas e gera a resposta a partir dos resultados. O provedor pode
+retornar texto impreciso: valide as respostas antes de uso real. Trechos recuperados são
+dados não confiáveis. O limite gratuito e as cotas dependem da conta Google configurada.
+
 Codex foi usado como assistente de desenvolvimento. Resultados de execução devem ser reportados apenas após os comandos correspondentes serem executados.

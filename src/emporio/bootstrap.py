@@ -93,6 +93,19 @@ def build_policy_search(settings: Settings | None = None):
     )
 
 
+def build_gemini_service(
+    application: Application, policies, customer, settings: Settings | None = None
+):
+    """Compose Gemini with existing use cases and a trusted customer context."""
+    from emporio.adapters.inbound.gemini_tools import build_tools
+    from emporio.adapters.outbound.gemini import create_gemini_service
+
+    tools = build_tools(
+        application.catalog, application.orders, application.store, policies, customer
+    )
+    return create_gemini_service(settings or load_settings(), tools)
+
+
 def build_persistence(settings: Settings | None = None) -> PersistenceContainer:
     """Construct persistence resources and repositories without initializing the schema."""
     from emporio.adapters.outbound.persistence.database import create_database_resources

@@ -26,7 +26,7 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
 
     llm_provider: Literal["gemini"] = "gemini"
-    llm_model: str = "gemini-2.5-flash"
+    llm_model: str = "gemini-3.5-flash-lite"
     google_api_key: SecretStr = SecretStr("")
     llm_temperature: float = Field(default=0.1, ge=0, le=2)
     llm_timeout_seconds: float = Field(default=30, gt=0)
