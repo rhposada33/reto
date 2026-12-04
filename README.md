@@ -169,6 +169,23 @@ O bootstrap oferece build_persistence(), que constrói engine, fábrica de sess�
 
 ## Gemini e ferramentas
 
+### Interface Streamlit
+
+Instale os extras com:
+
+    uv sync --group dev --extra ui --extra ai --extra persistence --extra retrieval --extra synthetic-data
+
+Depois de configurar a chave Gemini, carregar os CSVs e criar o índice de políticas,
+inicie a interface local:
+
+    uv run --group dev --extra ui --extra ai --extra persistence --extra retrieval --extra synthetic-data streamlit run src/emporio/adapters/inbound/streamlit_app.py --server.address 127.0.0.1
+
+A barra lateral oferece uma sessão anônima e clientes sintéticos selecionados. Essas
+identidades são apenas para demonstração e não constituem autenticação. Alterar a
+identidade ou selecionar **Nova conversa** limpa o histórico da sessão. A interface usa
+a data sintética de 01/12/2026; nomes de ferramentas e fontes recuperadas aparecem nos
+painéis expansíveis das respostas. O histórico fica na memória da sessão do navegador.
+
 O agente conversacional usa LangGraph, ferramentas existentes e histórico em memória.
 Após configurar Gemini, banco e índice, inicie o chat anônimo com:
 
