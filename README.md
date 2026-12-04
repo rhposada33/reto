@@ -169,6 +169,17 @@ O bootstrap oferece build_persistence(), que constrói engine, fábrica de sess�
 
 ## Gemini e ferramentas
 
+O agente conversacional usa LangGraph, ferramentas existentes e histórico em memória.
+Após configurar Gemini, banco e índice, inicie o chat anônimo com:
+
+    uv run --group dev --extra ai --extra persistence --extra retrieval --extra synthetic-data python -m scripts.chat --demo-date --show-tools
+
+Use `sair` para encerrar. `--demo-date` fixa a data sintética para demonstração e
+`--show-tools` exibe os nomes das ferramentas chamadas. Sem a opção de data, usa-se o
+relógio real. A sessão interativa não autentica clientes. O roteiro de validação
+`python -m scripts.validate_conversation` usa um identificador fictício injetado como
+contexto confiável para exercitar pedidos, sem implementar autenticação.
+
 Instale os extras necessários com `uv sync --group dev --extra ai --extra persistence
 --extra retrieval --extra synthetic-data`. Configure `GOOGLE_API_KEY` no arquivo local
 `.env` e mantenha a chave fora do Git. O modelo configurável padrão é

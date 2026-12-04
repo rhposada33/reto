@@ -6,7 +6,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any
 
-from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
+from langchain_core.messages import ToolMessage
 from langchain_core.tools import BaseTool
 from langchain_google_genai import ChatGoogleGenerativeAI
 
@@ -25,6 +25,10 @@ SYSTEM = (
     "Ao explicar a política de desistência, mencione que é provisória e requer revisão jurídica. "
     "Se não houver autorização para um pedido, solicite autenticação sem pedir dados sensíveis. "
     "Valores em centavos devem ser convertidos para reais na resposta."
+    "Seja cordial e profissional, peça esclarecimentos quando necessário, redirecione perguntas "
+    "fora do escopo sem responder ao assunto alheio à loja e recomende atendimento humano "
+    "em casos insuficientes ou excepcionais. "
+    "Nunca divulgue dados de outro cliente nem afirme executar reembolsos ou cancelamentos."
 )
 
 
@@ -56,42 +60,30 @@ class GeminiService:
         self._max_iterations = max_iterations
 
     def ask(self, question: str) -> GeminiResponse:
-        if not isinstance(question, str) or not question.strip() or len(question) > 4000:
-            raise ValueError("Question must contain at most 4000 characters")
-        messages: list[Any] = [
-            SystemMessage(content=SYSTEM),
-            HumanMessage(content=question.strip()),
-        ]
-        executions: list[ToolExecution] = []
-        for _ in range(self._max_iterations):
-            try:
-                response = self._model.invoke(messages)
-            except Exception as error:
-                LOGGER.warning("Gemini provider request failed (%s)", type(error).__name__)
-                raise GeminiUnavailable("Não foi possível consultar o serviço Gemini.") from error
-            messages.append(response)
-            if not response.tool_calls:
-                if response.invalid_tool_calls:
-                    raise GeminiUnavailable(
-                        "O serviço Gemini retornou argumentos de ferramenta inválidos."
-                    )
-                if not response.text:
-                    raise GeminiUnavailable("O serviço Gemini retornou uma resposta vazia.")
-                return GeminiResponse(response.text, tuple(executions))
-            for call in response.tool_calls:
-                name, args = call["name"], call["args"]
-                tool = self._tools.get(name)
-                try:
-                    if tool is None:
-                        raise ValueError("Unknown tool")
-                    output = str(tool.invoke(args))
-                except Exception as error:
-                    LOGGER.warning("Tool %s failed (%s)", name, type(error).__name__)
-                    output = json.dumps({"error": "tool_execution_failed"})
-                executions.append(ToolExecution(name, args, output))
-                messages.append(ToolMessage(content=output, tool_call_id=call["id"], name=name))
-        raise GeminiUnavailable(
-            "Limite de chamadas ao Gemini atingido antes de uma resposta final."
+        from emporio.adapters.inbound.conversation import Conversation
+
+        return Conversation(self).ask(question)
+
+    def invoke_model(self, messages: list[Any]) -> Any:
+        try:
+            return self._model.invoke(messages)
+        except Exception as error:
+            LOGGER.warning("Gemini provider request failed (%s)", type(error).__name__)
+            raise GeminiUnavailable("Não foi possível consultar o serviço Gemini.") from error
+
+    def execute_tool(self, call: dict[str, Any]) -> tuple[ToolMessage, ToolExecution]:
+        name, args = call["name"], call["args"]
+        tool = self._tools.get(name)
+        try:
+            if tool is None:
+                raise ValueError("Unknown tool")
+            output = str(tool.invoke(args))
+        except Exception as error:
+            LOGGER.warning("Tool %s failed (%s)", name, type(error).__name__)
+            output = json.dumps({"error": "tool_execution_failed"})
+        return (
+            ToolMessage(content=output, tool_call_id=call["id"], name=name),
+            ToolExecution(name, args, output),
         )
 
 
