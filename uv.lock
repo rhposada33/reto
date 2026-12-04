@@ -525,6 +525,7 @@ dependencies = [
     { name = "pydantic" },
     { name = "pydantic-settings" },
     { name = "python-dotenv" },
+    { name = "tzdata", marker = "sys_platform == 'win32'" },
 ]
 
 [package.optional-dependencies]
@@ -571,6 +572,7 @@ requires-dist = [
     { name = "reportlab", marker = "extra == 'synthetic-data'" },
     { name = "sentence-transformers", marker = "extra == 'retrieval'" },
     { name = "sqlalchemy", marker = "extra == 'persistence'" },
+    { name = "tzdata", marker = "sys_platform == 'win32'", specifier = ">=2026.6" },
 ]
 provides-extras = ["ai", "persistence", "retrieval", "synthetic-data"]
 

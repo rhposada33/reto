@@ -6,7 +6,15 @@ Base para um agente de atendimento ao cliente da Empório da Música, loja fict�
 
 O projeto contém a fundação, geração de dados sintéticos e persistência operacional em SQLite. Ainda não há atendimento, conexões com provedores, RAG ou interfaces.
 
-Os CSVs e o PDF de políticas citados na avaliação original não foram recebidos. ADRs registram a estratégia de dados sintéticos e políticas fictícias para fases futuras; nenhum dataset foi criado.
+Os CSVs e o PDF de políticas citados na avaliação original não foram recebidos. Os arquivos em data/raw são substitutos sintéticos reproduzíveis.
+
+## Consultas de atendimento
+
+Após a ingestão, use `build_application()` e feche os recursos com `app.close()`. O catálogo oferece busca, detalhes por ID, SKU ou nome, disponibilidade por quantidade, preço e promoções vigentes. A busca filtra pelo preço base antes do limite. A cotação usa centavos de BRL, arredonda o desconto com ROUND_HALF_UP e encaminha promoções simultâneas para revisão.
+
+Os casos de pedido consultam situação, histórico, entrega e devolução preliminar. O contexto de cliente deve vir de uma fronteira confiável. Um identificador digitado em conversa não comprova identidade. A consulta da loja usa os dados cadastrais estruturados. Autenticação real, RAG e orquestração por LLM estão planejados para fases futuras.
+
+As datas seguem America/Campo_Grande. Para reproduzir a demonstração, injete `build_application(today=lambda: date(2026, 12, 1))` com `date` de `datetime`. Um envio sem entrega está atrasado no dia seguinte à estimativa. Para arrependimento online, o recebimento é o dia zero e o dia sete está incluído. A decisão é preliminar e exige análise humana, inclusive para compras presenciais, defeitos e exceções. O fim da janela fictícia não extingue outros direitos.
 
 ## Ambiente local
 

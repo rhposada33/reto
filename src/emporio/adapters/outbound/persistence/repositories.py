@@ -1,9 +1,11 @@
 """SQLAlchemy repository adapters with bounded, scoped read operations."""
 
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
 from datetime import date
 
 from sqlalchemy import and_, func, select
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, selectinload, sessionmaker
 
 from emporio.adapters.outbound.persistence.database import normalize_search_text
@@ -23,6 +25,7 @@ from emporio.adapters.outbound.persistence.models import (
     PromotionModel,
     StoreModel,
 )
+from emporio.application.ports.repositories import RepositoryUnavailable
 from emporio.domain.entities.models import (
     Order,
     OrderItem,
@@ -41,28 +44,52 @@ def _validate_limit(limit: int) -> None:
         raise ValueError(f"limit must be between 1 and {MAX_RESULT_LIMIT}")
 
 
+@contextmanager
+def _read(factory: SessionFactory) -> Iterator[Session]:
+    try:
+        with factory() as session:
+            yield session
+    except SQLAlchemyError:
+        raise RepositoryUnavailable("Operational data unavailable") from None
+
+
 class SqlAlchemyProductRepository:
     def __init__(self, session_factory: SessionFactory) -> None:
         self._session_factory = session_factory
 
     def get_by_id(self, product_id: str) -> Product | None:
-        with self._session_factory() as session:
+        with _read(self._session_factory) as session:
             model = session.get(ProductModel, product_id)
             return None if model is None else map_product(model)
 
     def get_by_sku(self, sku: str) -> Product | None:
-        with self._session_factory() as session:
+        with _read(self._session_factory) as session:
             model = session.scalar(select(ProductModel).where(ProductModel.sku == sku))
             return None if model is None else map_product(model)
 
+    def exact(self, text: str) -> Sequence[Product]:
+        folded = normalize_search_text(text)
+        statement = (
+            select(ProductModel)
+            .where(
+                (func.unicode_fold(ProductModel.name) == folded)
+                | (func.unicode_fold(ProductModel.brand + " " + ProductModel.model) == folded)
+                | (func.unicode_fold(ProductModel.model) == folded)
+            )
+            .order_by(ProductModel.product_id)
+            .limit(10)
+        )
+        with _read(self._session_factory) as session:
+            return tuple(map_product(m) for m in session.scalars(statement))
+
     def get_inventory(self, product_id: str) -> ProductAvailability | None:
-        with self._session_factory() as session:
+        with _read(self._session_factory) as session:
             pair = session.execute(
                 select(ProductModel, InventoryModel)
                 .outerjoin(InventoryModel, InventoryModel.product_id == ProductModel.product_id)
                 .where(ProductModel.product_id == product_id)
             ).one_or_none()
-            if pair is None:
+            if pair is None or pair[1] is None:
                 return None
             return map_product_availability(pair[0], pair[1])
 
@@ -91,7 +118,7 @@ class SqlAlchemyProductRepository:
 
         statement = (
             select(ProductModel, InventoryModel)
-            .outerjoin(InventoryModel, InventoryModel.product_id == ProductModel.product_id)
+            .join(InventoryModel, InventoryModel.product_id == ProductModel.product_id)
             .where(ProductModel.active.is_(True))
         )
         if category_id is not None:
@@ -122,7 +149,7 @@ class SqlAlchemyProductRepository:
         statement = statement.order_by(
             func.unicode_fold(ProductModel.name), ProductModel.sku, ProductModel.product_id
         ).limit(limit)
-        with self._session_factory() as session:
+        with _read(self._session_factory) as session:
             rows = session.execute(statement).all()
             return tuple(
                 map_product_availability(product, inventory) for product, inventory in rows
@@ -134,7 +161,7 @@ class SqlAlchemyOrderRepository:
         self._session_factory = session_factory
 
     def get_authorized(self, order_id: str, customer_id: str) -> Order | None:
-        with self._session_factory() as session:
+        with _read(self._session_factory) as session:
             model = session.scalar(
                 select(OrderModel)
                 .options(selectinload(OrderModel.items))
@@ -146,7 +173,7 @@ class SqlAlchemyOrderRepository:
             return None if model is None else map_order(model)
 
     def get_items_authorized(self, order_id: str, customer_id: str) -> Sequence[OrderItem] | None:
-        with self._session_factory() as session:
+        with _read(self._session_factory) as session:
             owns_order = session.scalar(
                 select(OrderModel.order_id).where(
                     OrderModel.order_id == order_id,
@@ -164,7 +191,7 @@ class SqlAlchemyOrderRepository:
 
     def history(self, customer_id: str, *, limit: int = 20) -> Sequence[Order]:
         _validate_limit(limit)
-        with self._session_factory() as session:
+        with _read(self._session_factory) as session:
             models = session.scalars(
                 select(OrderModel)
                 .options(selectinload(OrderModel.items))
@@ -201,7 +228,7 @@ class SqlAlchemyPromotionRepository:
         if product_id is not None:
             statement = statement.where(PromotionModel.product_id == product_id)
         statement = statement.order_by(PromotionModel.promotion_id)
-        with self._session_factory() as session:
+        with _read(self._session_factory) as session:
             return tuple(map_promotion(model) for model in session.scalars(statement))
 
 
@@ -210,6 +237,6 @@ class SqlAlchemyStoreRepository:
         self._session_factory = session_factory
 
     def get(self) -> Store | None:
-        with self._session_factory() as session:  # type: ignore[operator]
+        with _read(self._session_factory) as session:  # type: ignore[operator]
             model = session.scalar(select(StoreModel).order_by(StoreModel.store_id).limit(1))
             return None if model is None else map_store(model)

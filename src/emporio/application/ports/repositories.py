@@ -14,9 +14,14 @@ from emporio.domain.entities.models import (
 )
 
 
+class RepositoryUnavailable(RuntimeError):
+    """Operational data could not be read."""
+
+
 class ProductRepository(Protocol):
     def get_by_id(self, product_id: str) -> Product | None: ...
     def get_by_sku(self, sku: str) -> Product | None: ...
+    def exact(self, text: str) -> Sequence[Product]: ...
     def search(
         self,
         text: str = "",

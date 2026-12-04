@@ -40,8 +40,9 @@ def test_domain_does_not_import_infrastructure_frameworks() -> None:
 
 
 def test_application_repository_contracts_do_not_import_infrastructure() -> None:
-    ports_path = PROJECT_ROOT / "src" / "emporio" / "application" / "ports"
+    ports_path = PROJECT_ROOT / "src" / "emporio" / "application"
     for source_path in ports_path.rglob("*.py"):
+        assert "emporio.adapters" not in source_path.read_text(encoding="utf-8")
         roots = imported_roots(source_path.read_text(encoding="utf-8"), str(source_path))
         assert roots.isdisjoint(PROHIBITED_ROOTS), source_path
 

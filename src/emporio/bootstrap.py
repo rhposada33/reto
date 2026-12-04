@@ -2,10 +2,15 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import date, datetime
 from pathlib import Path
 from typing import TYPE_CHECKING
+from zoneinfo import ZoneInfo
 
+from emporio.application.catalog import Catalog
+from emporio.application.orders import Orders, StoreInformation
 from emporio.config import PROJECT_ROOT, Settings
 
 if TYPE_CHECKING:
@@ -58,3 +63,30 @@ class PersistenceContainer:
     def close(self) -> None:
         """Release pooled database connections."""
         self.resources.dispose()
+
+
+def store_today() -> date:
+    return datetime.now(ZoneInfo("America/Campo_Grande")).date()
+
+
+@dataclass(frozen=True)
+class Application:
+    catalog: Catalog
+    orders: Orders
+    store: StoreInformation
+    persistence: PersistenceContainer
+
+    def close(self) -> None:
+        self.persistence.close()
+
+
+def build_application(
+    settings: Settings | None = None, *, today: Callable[[], date] = store_today
+) -> Application:
+    persistence = build_persistence(settings)
+    return Application(
+        Catalog(persistence.products, persistence.promotions, today),
+        Orders(persistence.orders, today),
+        StoreInformation(persistence.store),
+        persistence,
+    )
