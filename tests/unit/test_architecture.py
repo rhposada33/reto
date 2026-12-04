@@ -39,6 +39,13 @@ def test_domain_does_not_import_infrastructure_frameworks() -> None:
         assert roots.isdisjoint(PROHIBITED_ROOTS), source_path
 
 
+def test_application_repository_contracts_do_not_import_infrastructure() -> None:
+    ports_path = PROJECT_ROOT / "src" / "emporio" / "application" / "ports"
+    for source_path in ports_path.rglob("*.py"):
+        roots = imported_roots(source_path.read_text(encoding="utf-8"), str(source_path))
+        assert roots.isdisjoint(PROHIBITED_ROOTS), source_path
+
+
 def test_architecture_import_scan_catches_nested_and_from_imports() -> None:
     source = """
 def nested():

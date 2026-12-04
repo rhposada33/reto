@@ -1,0 +1,1 @@
+"""Synchronous SQLAlchemy persistence adapter."""

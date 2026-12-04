@@ -4,7 +4,7 @@ Base para um agente de atendimento ao cliente da Empório da Música, loja fict�
 
 ## Estado do projeto
 
-O projeto contém apenas a fundação: estrutura modular, configuração, composição mínima e testes determinísticos. Ainda não há atendimento, conexões com provedores, modelos de dados, ingestão, RAG ou interfaces.
+O projeto contém a fundação, geração de dados sintéticos e persistência operacional em SQLite. Ainda não há atendimento, conexões com provedores, RAG ou interfaces.
 
 Os CSVs e o PDF de políticas citados na avaliação original não foram recebidos. ADRs registram a estratégia de dados sintéticos e políticas fictícias para fases futuras; nenhum dataset foi criado.
 
@@ -46,6 +46,24 @@ uv run --group dev --extra synthetic-data python -m scripts.validate_synthetic_d
 ```
 
 O padrão é seed `42`, data `2026-12-01` e saída em `data/raw`. O gerador recusa sobrescrever arquivos existentes, a menos que seja passado `--overwrite`. Os detalhes de colunas, relacionamentos, premissas e limitações estão em [data/README.md](data/README.md). Nenhum arquivo sintético representa preço ou política oficial.
+
+## Persistência e ingestão
+
+Instale o extra de persistência junto com as ferramentas de desenvolvimento e os dados sintéticos:
+
+    uv sync --group dev --extra persistence --extra synthetic-data
+
+Valide os CSVs e importe a base operacional:
+
+    uv run --group dev --extra persistence --extra synthetic-data python -m scripts.ingest_data
+
+A URL padrão é sqlite:///data/processed/emporio.db; caminhos relativos são resolvidos a partir da raiz do projeto. O comando valida todos os arquivos com o validador existente, cria e testa uma base SQLite temporária e só então publica o arquivo. Uma base existente nunca é substituída sem autorização explícita:
+
+    uv run --group dev --extra persistence --extra synthetic-data python -m scripts.ingest_data --rebuild
+
+Também se pode indicar --input-dir e --database-url. A base é ignorada pelo Git (*.db). Os CSVs são a fonte; evaluation_fixtures.json e o PDF não são importados. Consulte data/README.md para esquema, consultas, segurança e limitações.
+
+O bootstrap oferece build_persistence(), que constrói engine, fábrica de sessões e repositórios, mas não cria schema nem importa dados automaticamente. O chamador deve fechar o contêiner com close().
 
 ## Assistência de desenvolvimento
 
