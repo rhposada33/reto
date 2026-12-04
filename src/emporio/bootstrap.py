@@ -29,6 +29,70 @@ def load_settings(env_file: str | Path | None = PROJECT_ROOT / ".env") -> Settin
     return Settings(_env_file=env_file)  # type: ignore[call-arg]
 
 
+def build_embedder(settings: Settings | None = None):
+    """Explicitly initialize one reusable local embedding adapter."""
+    from emporio.adapters.outbound.retrieval.embeddings import LocalE5Embedder
+
+    config = settings or load_settings()
+    return LocalE5Embedder(
+        config.embedding_model,
+        revision=config.embedding_model_revision,
+        batch_size=config.embedding_batch_size,
+        device=config.embedding_device,
+    )
+
+
+def build_policy_indexer(settings: Settings | None = None):
+    """Construct the explicit policy indexing workflow without loading model weights."""
+    from emporio.adapters.outbound.retrieval.embeddings import DIMENSION
+    from emporio.adapters.outbound.retrieval.indexing import PolicyIndexer
+    from emporio.adapters.outbound.retrieval.tokenizer import E5TokenCounter
+
+    config = settings or load_settings()
+    tokenizer = E5TokenCounter(config.embedding_model, revision=config.embedding_model_revision)
+    return PolicyIndexer(
+        config.vector_store_path,
+        config.vector_collection_name,
+        tokenizer,
+        lambda: build_embedder(config),
+        model_id=config.embedding_model,
+        revision=config.embedding_model_revision,
+        dimension=DIMENSION,
+        size=config.rag_chunk_size_tokens,
+        overlap=config.rag_chunk_overlap_tokens,
+    )
+
+
+def build_policy_search(settings: Settings | None = None):
+    """Bind a reusable semantic search service to the validated active generation."""
+    from emporio.adapters.outbound.retrieval.embeddings import EmbeddingError
+    from emporio.adapters.outbound.retrieval.retriever import SemanticPolicyRetriever
+    from emporio.application.policies import SearchStorePolicies
+    from emporio.application.ports.retrieval import PolicyEmbeddingFailure, PolicyIndexUnavailable
+
+    config = settings or load_settings()
+    try:
+        indexer = build_policy_indexer(config)
+        store, manifest = indexer.open_validated(config.raw_data_path / "politicas_da_loja.pdf")
+    except Exception as error:
+        raise PolicyIndexUnavailable("Policy index is missing, invalid, or incompatible") from error
+    try:
+        embedder = build_embedder(config)
+    except EmbeddingError as error:
+        raise PolicyEmbeddingFailure("Policy embedding model could not be loaded") from error
+    if (
+        embedder.model_id != manifest.model_id
+        or embedder.dimension != manifest.dimension
+        or embedder.resolved_revision != manifest.resolved_revision
+    ):
+        raise PolicyIndexUnavailable("Policy embedding model is incompatible with the index")
+    return SearchStorePolicies(
+        SemanticPolicyRetriever(embedder, store, manifest.generation),
+        default_top_k=config.rag_top_k,
+        max_top_k=config.rag_max_top_k,
+    )
+
+
 def build_persistence(settings: Settings | None = None) -> PersistenceContainer:
     """Construct persistence resources and repositories without initializing the schema."""
     from emporio.adapters.outbound.persistence.database import create_database_resources
