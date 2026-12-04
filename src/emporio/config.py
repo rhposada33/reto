@@ -1,5 +1,6 @@
 """Typed application settings with project-root-relative local paths."""
 
+from datetime import date
 from pathlib import Path
 from typing import Literal
 
@@ -42,6 +43,7 @@ class Settings(BaseSettings):
     raw_data_path: Path = Field(default_factory=lambda: PROJECT_ROOT / "data/raw")
     processed_data_path: Path = Field(default_factory=lambda: PROJECT_ROOT / "data/processed")
     synthetic_data_seed: int = 42
+    synthetic_reference_date: date = date(2026, 12, 1)
 
     @field_validator("vector_store_path", "raw_data_path", "processed_data_path", mode="before")
     @classmethod

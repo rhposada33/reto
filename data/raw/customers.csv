@@ -1,0 +1,101 @@
+customer_id,name,email,city,state,created_at
+CUS-0001,Brenda Alves,cliente.0001@example.com,Bonito,MS,2026-08-19
+CUS-0002,Sra. Isabelly Câmara,cliente.0002@example.com,Naviraí,MS,2024-03-23
+CUS-0003,Cauã Rocha,cliente.0003@example.com,Bonito,MS,2024-09-17
+CUS-0004,Dra. Aurora Pastor,cliente.0004@example.com,Três Lagoas,MS,2024-02-06
+CUS-0005,Ana Beatriz Alves,cliente.0005@example.com,Campo Grande,MS,2026-03-03
+CUS-0006,Henrique da Conceição,cliente.0006@example.com,Naviraí,MS,2026-04-25
+CUS-0007,Amanda Novais,cliente.0007@example.com,Nova Andradina,MS,2026-04-26
+CUS-0008,Yago Leão,cliente.0008@example.com,Nova Andradina,MS,2026-10-16
+CUS-0009,Pietro Pastor,cliente.0009@example.com,Três Lagoas,MS,2024-07-30
+CUS-0010,André Teixeira,cliente.0010@example.com,Três Lagoas,MS,2026-06-16
+CUS-0011,Otávio Fernandes,cliente.0011@example.com,Nova Andradina,MS,2025-05-23
+CUS-0012,Eduardo Cunha,cliente.0012@example.com,Naviraí,MS,2024-08-24
+CUS-0013,Sr. Caleb Garcia,cliente.0013@example.com,Dourados,MS,2025-01-13
+CUS-0014,Luiz Henrique Ferreira,cliente.0014@example.com,Bonito,MS,2025-02-06
+CUS-0015,Julia Aparecida,cliente.0015@example.com,Nova Andradina,MS,2023-11-04
+CUS-0016,Sra. Zoe Campos,cliente.0016@example.com,Campo Grande,MS,2026-06-29
+CUS-0017,Anna Liz Novaes,cliente.0017@example.com,Corumbá,MS,2025-04-07
+CUS-0018,Luiz Miguel Oliveira,cliente.0018@example.com,Corumbá,MS,2026-05-15
+CUS-0019,Bernardo Aparecida,cliente.0019@example.com,Bonito,MS,2026-04-29
+CUS-0020,Heloísa Vargas,cliente.0020@example.com,Dourados,MS,2024-05-22
+CUS-0021,Bruno da Conceição,cliente.0021@example.com,Três Lagoas,MS,2025-03-13
+CUS-0022,Mateus da Mota,cliente.0022@example.com,Campo Grande,MS,2026-08-14
+CUS-0023,Maria Clara Castro,cliente.0023@example.com,Naviraí,MS,2026-07-25
+CUS-0024,Dr. Gustavo Henrique Rios,cliente.0024@example.com,Ponta Porã,MS,2024-11-12
+CUS-0025,Brayan Pereira,cliente.0025@example.com,Naviraí,MS,2024-06-17
+CUS-0026,Eloá Nascimento,cliente.0026@example.com,Três Lagoas,MS,2025-07-04
+CUS-0027,Srta. Elisa Martins,cliente.0027@example.com,Bonito,MS,2023-09-14
+CUS-0028,Júlia Porto,cliente.0028@example.com,Três Lagoas,MS,2025-12-03
+CUS-0029,Dra. Hellena Rodrigues,cliente.0029@example.com,Três Lagoas,MS,2026-06-08
+CUS-0030,Sr. Ian Andrade,cliente.0030@example.com,Bonito,MS,2025-07-11
+CUS-0031,Dr. João Felipe Azevedo,cliente.0031@example.com,Nova Andradina,MS,2026-01-27
+CUS-0032,Levi Cunha,cliente.0032@example.com,Corumbá,MS,2024-04-16
+CUS-0033,Sara Gonçalves,cliente.0033@example.com,Ponta Porã,MS,2024-04-19
+CUS-0034,Natália Casa Grande,cliente.0034@example.com,Ponta Porã,MS,2026-10-28
+CUS-0035,Davi Miguel da Cruz,cliente.0035@example.com,Nova Andradina,MS,2025-04-06
+CUS-0036,Dra. Zoe da Luz,cliente.0036@example.com,Três Lagoas,MS,2026-06-18
+CUS-0037,Dra. Mariane Pacheco,cliente.0037@example.com,Nova Andradina,MS,2024-12-09
+CUS-0038,Maria Cecília Câmara,cliente.0038@example.com,Ponta Porã,MS,2024-07-01
+CUS-0039,Thomas Monteiro,cliente.0039@example.com,Ponta Porã,MS,2024-04-25
+CUS-0040,Benicio Camargo,cliente.0040@example.com,Ponta Porã,MS,2025-10-05
+CUS-0041,Emanuel Vieira,cliente.0041@example.com,Bonito,MS,2024-03-02
+CUS-0042,Mariana Peixoto,cliente.0042@example.com,Dourados,MS,2025-07-19
+CUS-0043,Matheus Garcia,cliente.0043@example.com,Bonito,MS,2023-09-02
+CUS-0044,Nina Moura,cliente.0044@example.com,Naviraí,MS,2023-08-27
+CUS-0045,Yuri Albuquerque,cliente.0045@example.com,Ponta Porã,MS,2025-03-22
+CUS-0046,Bruna Rodrigues,cliente.0046@example.com,Campo Grande,MS,2024-08-28
+CUS-0047,Juliana Vargas,cliente.0047@example.com,Ponta Porã,MS,2026-10-31
+CUS-0048,Manuela Camargo,cliente.0048@example.com,Campo Grande,MS,2024-02-03
+CUS-0049,Pedro Henrique Castro,cliente.0049@example.com,Ponta Porã,MS,2025-08-02
+CUS-0050,Agatha Silveira,cliente.0050@example.com,Naviraí,MS,2025-08-25
+CUS-0051,Sra. Sarah Teixeira,cliente.0051@example.com,Corumbá,MS,2025-06-21
+CUS-0052,Thiago Caldeira,cliente.0052@example.com,Três Lagoas,MS,2026-05-02
+CUS-0053,Letícia Porto,cliente.0053@example.com,Campo Grande,MS,2025-02-22
+CUS-0054,Fernanda Cassiano,cliente.0054@example.com,Nova Andradina,MS,2026-09-09
+CUS-0055,Sr. Vitor Hugo Vasconcelos,cliente.0055@example.com,Naviraí,MS,2026-02-20
+CUS-0056,Agatha Peixoto,cliente.0056@example.com,Dourados,MS,2025-03-22
+CUS-0057,Dr. Antony Camargo,cliente.0057@example.com,Naviraí,MS,2024-07-19
+CUS-0058,Dr. Isaque Araújo,cliente.0058@example.com,Três Lagoas,MS,2025-10-01
+CUS-0059,Bruno Barros,cliente.0059@example.com,Três Lagoas,MS,2023-11-08
+CUS-0060,Sra. Ana Lívia Teixeira,cliente.0060@example.com,Naviraí,MS,2023-11-25
+CUS-0061,Carolina Cardoso,cliente.0061@example.com,Ponta Porã,MS,2025-12-15
+CUS-0062,Olívia Novaes,cliente.0062@example.com,Ponta Porã,MS,2024-03-05
+CUS-0063,João Moura,cliente.0063@example.com,Ponta Porã,MS,2024-12-23
+CUS-0064,Mariana Cunha,cliente.0064@example.com,Dourados,MS,2024-04-01
+CUS-0065,Gabriela Silva,cliente.0065@example.com,Dourados,MS,2026-02-01
+CUS-0066,Murilo Rios,cliente.0066@example.com,Corumbá,MS,2024-08-25
+CUS-0067,Maria Fernanda Macedo,cliente.0067@example.com,Naviraí,MS,2026-05-16
+CUS-0068,Milena Campos,cliente.0068@example.com,Bonito,MS,2026-10-19
+CUS-0069,Henry Gabriel Azevedo,cliente.0069@example.com,Ponta Porã,MS,2023-11-14
+CUS-0070,Sr. Yuri da Conceição,cliente.0070@example.com,Dourados,MS,2024-04-29
+CUS-0071,Hellena Abreu,cliente.0071@example.com,Naviraí,MS,2025-05-29
+CUS-0072,Bento da Conceição,cliente.0072@example.com,Bonito,MS,2024-10-17
+CUS-0073,Arthur Gabriel Farias,cliente.0073@example.com,Dourados,MS,2025-07-26
+CUS-0074,Théo da Costa,cliente.0074@example.com,Nova Andradina,MS,2026-09-26
+CUS-0075,Ryan Cunha,cliente.0075@example.com,Naviraí,MS,2025-08-20
+CUS-0076,Caroline Silveira,cliente.0076@example.com,Dourados,MS,2024-04-10
+CUS-0077,Olívia da Cruz,cliente.0077@example.com,Ponta Porã,MS,2024-08-02
+CUS-0078,Maria Luísa Correia,cliente.0078@example.com,Dourados,MS,2026-02-03
+CUS-0079,Calebe Ribeiro,cliente.0079@example.com,Campo Grande,MS,2026-09-01
+CUS-0080,Maria Lima,cliente.0080@example.com,Ponta Porã,MS,2024-02-12
+CUS-0081,Nina Siqueira,cliente.0081@example.com,Dourados,MS,2026-05-01
+CUS-0082,Carlos Eduardo Araújo,cliente.0082@example.com,Corumbá,MS,2023-11-12
+CUS-0083,Maitê Caldeira,cliente.0083@example.com,Três Lagoas,MS,2024-09-12
+CUS-0084,Gael Correia,cliente.0084@example.com,Nova Andradina,MS,2024-10-18
+CUS-0085,Melissa Carvalho,cliente.0085@example.com,Bonito,MS,2026-01-04
+CUS-0086,Emilly da Mota,cliente.0086@example.com,Bonito,MS,2026-04-28
+CUS-0087,Isadora Barbosa,cliente.0087@example.com,Nova Andradina,MS,2024-08-03
+CUS-0088,Beatriz Aragão,cliente.0088@example.com,Ponta Porã,MS,2026-09-10
+CUS-0089,Ágatha Albuquerque,cliente.0089@example.com,Naviraí,MS,2025-08-29
+CUS-0090,Isaac Cavalcante,cliente.0090@example.com,Nova Andradina,MS,2024-05-20
+CUS-0091,Raquel Mendes,cliente.0091@example.com,Corumbá,MS,2024-11-04
+CUS-0092,Murilo Araújo,cliente.0092@example.com,Dourados,MS,2024-10-25
+CUS-0093,Mateus Abreu,cliente.0093@example.com,Naviraí,MS,2026-07-15
+CUS-0094,Julia Viana,cliente.0094@example.com,Bonito,MS,2025-04-30
+CUS-0095,Laura Lima,cliente.0095@example.com,Corumbá,MS,2026-03-11
+CUS-0096,Dra. Raquel Cassiano,cliente.0096@example.com,Nova Andradina,MS,2026-05-13
+CUS-0097,Juan Cunha,cliente.0097@example.com,Corumbá,MS,2026-10-04
+CUS-0098,Vitor Hugo Araújo,cliente.0098@example.com,Campo Grande,MS,2025-01-02
+CUS-0099,Sra. Ana Laura Aragão,cliente.0099@example.com,Corumbá,MS,2026-03-04
+CUS-0100,Pietra Montenegro,cliente.0100@example.com,Corumbá,MS,2026-06-29

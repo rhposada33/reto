@@ -1,0 +1,2 @@
+store_id,name,address,city,state,postal_code,email,timezone
+STORE-001,Empório da Música,"Endereço fictício: Rua dos Acordes Cenográficos, 0, Centro",Campo Grande,MS,00000-000,atendimento@emporiodamusica.example.com,America/Campo_Grande

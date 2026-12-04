@@ -543,6 +543,7 @@ retrieval = [
 ]
 synthetic-data = [
     { name = "faker" },
+    { name = "pymupdf" },
     { name = "reportlab" },
 ]
 
@@ -565,6 +566,7 @@ requires-dist = [
     { name = "pydantic" },
     { name = "pydantic-settings" },
     { name = "pymupdf", marker = "extra == 'retrieval'" },
+    { name = "pymupdf", marker = "extra == 'synthetic-data'" },
     { name = "python-dotenv" },
     { name = "reportlab", marker = "extra == 'synthetic-data'" },
     { name = "sentence-transformers", marker = "extra == 'retrieval'" },

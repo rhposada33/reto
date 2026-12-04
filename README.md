@@ -35,6 +35,18 @@ git diff --check
 
 Os testes padrão não acessam rede nem exigem credenciais. Testes que precisem de rede ou de um LLM real devem usar os marcadores `network` e `real_llm`, respectivamente.
 
+## Dados sintéticos
+
+A avaliação original não incluiu os CSVs nem o PDF de políticas. Para gerar os substitutos fictícios com seed e data de referência reprodutíveis:
+
+```shell
+uv sync --group dev --extra synthetic-data
+uv run --group dev --extra synthetic-data python -m scripts.generate_synthetic_data
+uv run --group dev --extra synthetic-data python -m scripts.validate_synthetic_data
+```
+
+O padrão é seed `42`, data `2026-12-01` e saída em `data/raw`. O gerador recusa sobrescrever arquivos existentes, a menos que seja passado `--overwrite`. Os detalhes de colunas, relacionamentos, premissas e limitações estão em [data/README.md](data/README.md). Nenhum arquivo sintético representa preço ou política oficial.
+
 ## Assistência de desenvolvimento
 
 Codex foi usado como assistente de desenvolvimento. Resultados de execução devem ser reportados apenas após os comandos correspondentes serem executados.

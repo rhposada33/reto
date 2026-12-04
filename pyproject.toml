@@ -26,7 +26,7 @@ retrieval = [
     "sentence-transformers",
     "pymupdf",
 ]
-synthetic-data = ["faker", "reportlab"]
+synthetic-data = ["faker", "reportlab", "pymupdf"]
 [dependency-groups]
 dev = [
     "pytest",
@@ -54,7 +54,7 @@ indent-style = "space"
 [tool.mypy]
 python_version = "3.12"
 mypy_path = "src"
-files = ["src/emporio"]
+files = ["src/emporio", "scripts"]
 warn_return_any = true
 warn_unused_configs = true
 ignore_missing_imports = true
@@ -64,7 +64,7 @@ no_implicit_optional = true
 [tool.pytest.ini_options]
 testpaths = ["tests/unit", "tests/integration", "tests/e2e"]
 python_files = ["test_*.py"]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 addopts = "-ra -m 'not network and not real_llm'"
 markers = [
     "network: requires network access",

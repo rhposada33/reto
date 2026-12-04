@@ -1,5 +1,6 @@
 """Tests for application settings that do not contact external services."""
 
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -24,6 +25,7 @@ def test_defaults_are_available_without_api_credentials(monkeypatch: pytest.Monk
     assert settings.google_api_key.get_secret_value() == ""
     assert settings.raw_data_path == PROJECT_ROOT / "data" / "raw"
     assert settings.processed_data_path == PROJECT_ROOT / "data" / "processed"
+    assert settings.synthetic_reference_date == date(2026, 12, 1)
     expected_database = (PROJECT_ROOT / "data" / "processed" / "emporio.db").as_posix()
     assert settings.database_url == f"sqlite:///{expected_database}"
 

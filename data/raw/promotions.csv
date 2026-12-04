@@ -1,0 +1,21 @@
+promotion_id,product_id,name,discount_percentage,starts_at,ends_at,active
+PROMO-0001,PRD-0031,Oferta sintética 01,15,2026-11-24,2026-12-08,true
+PROMO-0002,PRD-0032,Oferta sintética 02,5,2026-11-11,2026-11-30,true
+PROMO-0003,PRD-0033,Oferta sintética 03,25,2026-12-02,2026-12-11,true
+PROMO-0004,PRD-0034,Oferta sintética 04,15,2026-11-29,2026-12-06,false
+PROMO-0005,PRD-0035,Oferta sintética 05,15,2026-12-08,2026-12-14,true
+PROMO-0006,PRD-0036,Oferta sintética 06,5,2026-10-11,2026-10-22,true
+PROMO-0007,PRD-0037,Oferta sintética 07,20,2026-10-14,2026-11-11,true
+PROMO-0008,PRD-0038,Oferta sintética 08,10,2026-10-26,2026-11-06,true
+PROMO-0009,PRD-0039,Oferta sintética 09,25,2026-12-13,2027-01-07,true
+PROMO-0010,PRD-0040,Oferta sintética 10,5,2027-01-05,2027-01-27,true
+PROMO-0011,PRD-0041,Oferta sintética 11,20,2027-01-08,2027-02-02,true
+PROMO-0012,PRD-0042,Oferta sintética 12,5,2026-12-30,2027-01-25,true
+PROMO-0013,PRD-0043,Oferta sintética 13,20,2026-10-23,2026-11-22,false
+PROMO-0014,PRD-0044,Oferta sintética 14,25,2026-12-05,2026-12-20,true
+PROMO-0015,PRD-0045,Oferta sintética 15,15,2026-12-17,2027-01-05,true
+PROMO-0016,PRD-0046,Oferta sintética 16,20,2026-12-11,2026-12-26,true
+PROMO-0017,PRD-0047,Oferta sintética 17,15,2027-01-07,2027-02-01,true
+PROMO-0018,PRD-0048,Oferta sintética 18,10,2026-12-18,2026-12-30,true
+PROMO-0019,PRD-0049,Oferta sintética 19,15,2026-11-19,2026-12-18,true
+PROMO-0020,PRD-0050,Oferta sintética 20,20,2026-11-17,2026-12-06,true

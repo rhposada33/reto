@@ -9,7 +9,7 @@ The assessment references product/order CSV files and a policy PDF, but these so
 
 ## Decision
 
-Use explicitly fictional synthetic records and fictional policies until source materials are supplied. Make generation reproducible with a configured seed, validate schemas and references, and deliberately include edge cases. Keep ingestion replaceable through schema mapping so original datasets can be introduced without changing core business rules.
+Use explicitly fictional synthetic records and fictional policies until source materials are supplied. Make generation reproducible with both a configured seed and an explicit reference date, validate schemas and references, and deliberately include edge cases. Record stable evaluation facts in a machine-readable manifest that is not an operational source for the agent. Keep ingestion replaceable through schema mapping so original datasets can be introduced without changing core business rules.
 
 ## Alternatives considered
 
@@ -29,4 +29,4 @@ Clearly label generated records and policies as synthetic. Never report syntheti
 
 ## Known limitations
 
-No synthetic dataset or generation code exists yet. All source materials remain absent, and generated fixtures will require review before they can be used for any assessment of real store behavior.
+The generated records and policies are fictional and do not measure real store behavior. The original source materials remain absent, future schema mapping may be required, and the provisional consumer-policy assumptions need legal review before any real-world use.
